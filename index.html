@@ -36,7 +36,6 @@ button {
   background: #ff6f91;
   color: #fff;
   font-size: 14px;
-  transition: 0.3s;
 }
 
 button.voltar { background: #aaa; }
@@ -50,12 +49,9 @@ input, textarea {
   margin: 10px 0;
 }
 
-textarea { resize: none; height: 70px; }
+textarea { height: 70px; resize: none; }
 
-.dica {
-  font-style: italic;
-  color: #777;
-}
+.dica { font-style: italic; color: #777; }
 </style>
 </head>
 
@@ -66,7 +62,7 @@ textarea { resize: none; height: 70px; }
 <!-- TELA 1 -->
 <div id="tela1">
 <h3>🔐 Primeira senha</h3>
-<input id="senha1" placeholder="Digite a senha">
+<input id="senha1">
 <p class="dica">✨ Dica: Feminino</p>
 <button onclick="verificar1()">Abrir</button>
 </div>
@@ -74,173 +70,145 @@ textarea { resize: none; height: 70px; }
 <!-- TELA 2 -->
 <div id="tela2" class="hidden">
 <p>
-Olá <strong>Ana Carolina</strong>, novamente estamos aqui para mais uma gincana 💖<br><br>
-Cada página terá uma senha e dica para que você consiga entender o contexto 😏
+Olá <strong>Ana Carolina</strong>, estamos aqui para mais uma gincana 💖<br><br>
+Cada página terá uma senha e uma dica 😏
 </p>
-<button onclick="trocar('tela2','tela3')">Continuar ✨</button>
-<button class="voltar" onclick="trocar('tela2','tela1')">⬅ Voltar</button>
+<button onclick="trocar('tela2','tela3')">Continuar</button>
 </div>
 
 <!-- TELA 3 -->
 <div id="tela3" class="hidden">
 <p>
-No resumo do date ficou para o dia <strong>13/03</strong>, às <strong>17h00</strong>,<br>
-<strong>carne</strong> 🍖 e local <strong>decisão do casal</strong> 💑<br><br>
-Mas agora… vamos escolher os looks? 😏
+📅 13/03 às 17h00<br>
+🍖 Carne<br>
+📍 Decisão do casal<br><br>
+Vamos escolher os looks? 😏
 </p>
 <button onclick="trocar('tela3','tela4')">Vamos 👗</button>
-<button class="voltar" onclick="trocar('tela3','tela2')">⬅ Voltar</button>
 </div>
 
 <!-- TELA 4 -->
 <div id="tela4" class="hidden">
 <h3>🔐 Próxima senha</h3>
-<input id="senha2" placeholder="Digite a senha">
+<input id="senha2">
 <p class="dica">✨ Dica: reconciliação</p>
 <button onclick="verificar2()">Desbloquear</button>
-<button class="voltar" onclick="trocar('tela4','tela3')">⬅ Voltar</button>
 </div>
 
 <!-- TELA 5 -->
 <div id="tela5" class="hidden">
 <h3>Qual look você vai usar? 💃</h3>
-
-<textarea id="lookDescricao" placeholder="Descreva o look que você vai usar..."></textarea>
-
+<textarea id="lookDescricao" placeholder="Descreva seu look..."></textarea>
 <button onclick="sugestaoYaya()">Sugestão da Yaya 😏</button>
-
-<textarea id="sugestaoEla" placeholder="Sugestão dela para mim 💌"></textarea>
-
-<button onclick="trocar('tela5','tela6')">Continuar ✨</button>
-<button class="voltar" onclick="trocar('tela5','tela4')">⬅ Voltar</button>
+<textarea id="sugestaoEla" placeholder="Sugestão dela pra mim 💌"></textarea>
+<button onclick="trocar('tela5','tela6')">Continuar</button>
 </div>
 
-<!-- TELA 6 -->
+<!-- TELA 6 - TE ADORO -->
 <div id="tela6" class="hidden">
-<h3>Antes de continuar… 💭</h3>
-
-<p>Esse foi o look escolhido para o nosso date 😍</p>
-<p id="lookResumo" style="font-weight:bold; margin:15px 0;"></p>
+<h3>Esse é o look escolhido 😍</h3>
+<p id="lookResumo"></p>
 
 <p>
-Antes de seguir, tem uma palavra que vem antes do “eu te amo”.<br>
-Ela diz carinho, cuidado e intenção… 😏
+Antes de seguir, existe uma palavra que vem antes do “eu te amo” 😏
 </p>
 
-<input id="senha3" placeholder="Digite a senha">
+<input id="senha3">
 <p class="dica">✨ Dica: Palavra dita antes do “eu te amo”</p>
-
-<button onclick="verificar3()">Confirmar e continuar 💖</button>
-<button class="voltar" onclick="trocar('tela6','tela5')">⬅ Voltar</button>
+<button onclick="verificar3()">Continuar 💖</button>
 </div>
 
-<!-- TELA 7 -->
+<!-- 🆕 TELA 7 - MOTIVAÇÃO -->
 <div id="tela7" class="hidden">
-<h3>🔐 Próxima senha</h3>
-<input id="senha4" placeholder="Digite a senha">
-<p class="dica">✨ Dica: onde a camisa 11 deu o primeiro beijo na Yaya</p>
-<button onclick="verificar4()">Confirmar</button>
-<button class="voltar" onclick="trocar('tela7','tela6')">⬅ Voltar</button>
+<h3>Você está indo super bem 😍</h3>
+
+<p>
+Se chegou até aqui, é porque está mandando muito bem 💖<br><br>
+Estamos quase no final…<br>
+só mais um pouquinho 😏✨
+</p>
+
+<button onclick="trocar('tela7','tela8')">Continuar</button>
 </div>
 
 <!-- TELA 8 -->
 <div id="tela8" class="hidden">
-<h3>Está tudo de acordo? 😏</h3>
-
-<button onclick="confirmarSim()">Sim 💖</button>
-<button onclick="confirmarNao()">Não 😅</button>
-
-<p id="msgToxica" class="hidden">Sou tóxica, não aceito não como resposta 😌</p>
+<h3>🔐 Próxima senha</h3>
+<input id="senha4">
+<p class="dica">✨ Dica: onde a camisa 11 deu o primeiro beijo na Yaya</p>
+<button onclick="verificar4()">Avançar</button>
 </div>
 
 <!-- TELA 9 -->
 <div id="tela9" class="hidden">
-<h3>Resumo Final 💕</h3>
-<p id="resumoFinal"></p>
-
-<p><strong>Tire um print dessa tela e mande para ela 📸</strong></p>
-
-<button onclick="trocar('tela9','tela10')">Continuar 😏</button>
+<h3>Está tudo de acordo? 😏</h3>
+<button onclick="confirmarSim()">Sim 💖</button>
+<button onclick="confirmarNao()">Não 😅</button>
+<p id="msgToxica" class="hidden">Sou tóxica, não aceito não como resposta 😌</p>
 </div>
 
 <!-- TELA 10 -->
 <div id="tela10" class="hidden">
-<h3>🔐 Última senha</h3>
-<input id="senha5" placeholder="Digite a senha">
-<p class="dica">✨ Dica: Dragon Ball Z</p>
-<button onclick="verificar5()">Finalizar 💖</button>
+<h3>Resumo final 💕</h3>
+<p id="resumoFinal"></p>
+<p><strong>Tire um print dessa tela e mande para ela 📸</strong></p>
+<button onclick="trocar('tela10','tela11')">Continuar</button>
 </div>
 
-<!-- TELA FINAL -->
+<!-- TELA 11 -->
 <div id="tela11" class="hidden">
+<h3>🔐 Última senha</h3>
+<input id="senha5">
+<p class="dica">✨ Dica: Dragon Ball Z</p>
+<button onclick="verificar5()">Finalizar</button>
+</div>
+
+<!-- FINAL -->
+<div id="tela12" class="hidden">
 <h2>Última missão 😍</h2>
 <p>Escute a música 🎧</p>
-
 <a href="https://www.youtube.com/watch?v=3n3itDDgmQQ&list=RD3n3itDDgmQQ&start_radio=1" target="_blank">
-👉 Clique aqui para ouvir
+Clique aqui 💖
 </a>
 </div>
 
 </div>
 
 <script>
-let lookEscolhido = "";
-let sugestaoDela = "";
+let lookEscolhido="", sugestaoDela="";
 
 function trocar(a,b){
-  document.getElementById(a).classList.add("hidden");
-  document.getElementById(b).classList.remove("hidden");
+ document.getElementById(a).classList.add("hidden");
+ document.getElementById(b).classList.remove("hidden");
 }
 
-function verificar1(){
-  if(senha1.value.toLowerCase()=="corinthians x são paulo") trocar("tela1","tela2");
-  else alert("Senha incorreta 😅");
-}
-
-function verificar2(){
-  if(senha2.value.toLowerCase()=="manga") trocar("tela4","tela5");
-  else alert("Senha incorreta 😌");
-}
+function verificar1(){ if(senha1.value.toLowerCase()=="corinthians x são paulo") trocar("tela1","tela2"); }
+function verificar2(){ if(senha2.value.toLowerCase()=="manga") trocar("tela4","tela5"); }
 
 function sugestaoYaya(){
-  lookDescricao.value="Vestido marrom, tênis branco, brincos tipo argola";
+ lookDescricao.value="Vestido marrom, tênis branco, brincos tipo argola";
 }
 
 function verificar3(){
-  lookEscolhido = lookDescricao.value || "Look não descrito 😅";
-  sugestaoDela = sugestaoEla.value || "Nenhuma sugestão registrada";
-
-  document.getElementById("lookResumo").innerText = "👗 " + lookEscolhido;
-
-  if(senha3.value.toLowerCase()=="te adoro"){
-    trocar("tela6","tela7");
-  } else {
-    alert("Essa palavra vem do coração 😏");
-  }
+ lookEscolhido=lookDescricao.value;
+ sugestaoDela=sugestaoEla.value;
+ lookResumo.innerText="👗 "+lookEscolhido;
+ if(senha3.value.toLowerCase()=="te adoro") trocar("tela6","tela7");
 }
 
 function verificar4(){
-  if(senha4.value.toLowerCase()=="7 de abril") trocar("tela7","tela8");
-  else alert("Essa memória é especial 😌");
+ if(senha4.value.toLowerCase()=="7 de abril") trocar("tela8","tela9");
 }
 
-function confirmarNao(){
-  msgToxica.classList.remove("hidden");
-}
+function confirmarNao(){ msgToxica.classList.remove("hidden"); }
 
 function confirmarSim(){
-  resumoFinal.innerHTML=`
-📅 13/03 – 17h00<br>
-🍖 Carne – Decisão do casal<br><br>
-👗 Look: ${lookEscolhido}<br>
-💌 Sugestão dela: ${sugestaoDela}
-`;
-  trocar("tela8","tela9");
+ resumoFinal.innerHTML=`👗 ${lookEscolhido}<br>💌 ${sugestaoDela}`;
+ trocar("tela9","tela10");
 }
 
 function verificar5(){
-  if(senha5.value.toLowerCase()=="vegeta") trocar("tela10","tela11");
-  else alert("Luta de Sayajin falhou 😅");
+ if(senha5.value.toLowerCase()=="vegeta") trocar("tela11","tela12");
 }
 </script>
 
